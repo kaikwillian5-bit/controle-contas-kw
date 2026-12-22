@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d3d">
+<title>Controle de Contas | KW</title>
+
+<style>
+:root {
+  --navy: #101d3d;
+  --blue: #2864e8;
+  --bg: #f3f6fc;
+  --white: #fff;
+  --text: #182238;
+  --muted: #71809b;
+  --green: #16865b;
+  --red: #d94b55;
+  --line: #e5eaf3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(120deg, var(--navy), #1b3265);
+  color: white;
+  padding: 18px;
+}
+
+.top {
+  max-width: 1120px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo svg {
+  width: 65px;
+  height: 65px;
+}
+
+.logo strong {
+  font-size: 20px;
+}
+
+.logo span {
+  display: block;
+  font-size: 12px;
+  color: #c5d4f7;
+}
+
+main {
+  max-width: 1120px;
+  margin: 28px auto;
+  padding: 0 20px 50px;
+}
+
+.intro {
+  margin-bottom: 22px;
+}
+
+.intro h1 { margin-bottom: 5px; }
+
+.intro p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.secondary {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--line);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.stat, .panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 25px #162b5310;
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 8px;
+}
+
+.blue strong { color: var(--blue); }
+.green strong { color: var(--green); }
+.red strong { color: var(--red); }
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+}
+
+input, select, textarea {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px;
+  font: inherit;
+  max-width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 14px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+th {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.paid {
+  background: #e7f7ef;
+  color: var(--green);
+}
+
+.pending {
+  background: #fff4df;
+  color: #a66b09;
+}
+
+.actions {
+  display: flex;
+  gap: 5px;
+}
+
+.action-btn {
+  padding: 7px;
+  font-size: 11px;
+  background: white;
+  border: 1px solid var(--line);
+}
+
+.mobile-cards { display: none; }
+
+dialog {
+  border: 0;
+  border-radius: 16px;
+  padding: 22px;
+  width: min(430px, 95%);
+}
+
+dialog::backdrop {
+  background: #0b1730a6;
+}
+
+.field { margin: 13px 0; }
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+@media(max-width:720px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat:last-child {
+    grid-column: span 2;
+  }
+
+  .panel-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .tools { width: 100%; }
+
+  .tools input { flex: 1; }
+
+  table { display: none; }
+
+  .mobile-cards {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .mobile-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 14px;
+  }
+
+  .mobile-card .amount {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+
+  .mobile-card .row-actions {
+    display: flex;
+    gap: 5px;
+    margin-top: 12px;
+  }
+
+  .mobile-card button {
+    flex: 1;
+    font-size: 11px;
+    padding: 8px 4px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">
+      <svg viewBox="0 0 100 100">
+        <polygon points="50,3 95,28 95,72 50,97 5,72 5,28"
+          fill="#101d3d" stroke="#2864e8" stroke-width="2"/>
+        <text x="50" y="58" text-anchor="middle"
+          fill="white" font-size="32" font-weight="bold">KW</text>
+        <path d="M34 68 H66" stroke="#3b82f6" stroke-width="3"/>
+      </svg>
+      <div>
+        <strong>KW Automações</strong>
+        <span>Controle de Contas</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h1>Minhas contas</h1>
+  <p>Acompanhe seus pagamentos em um só lugar.</p>
+  <button class="primary" onclick="openNew()">＋ Adicionar conta</button>
+</div>
+
+<section class="stats">
+  <div class="stat blue">
+    <small>TOTAL CADASTRADO</small>
+    <strong id="total">R$ 0,00</strong>
+    <small id="count">0 contas</small>
+  </div>
+
+  <div class="stat green">
+    <small>JÁ PAGO</small>
+    <strong id="paidTotal">R$ 0,00</strong>
+    <small id="paidCount">0 pagas</small>
+  </div>
+
+  <div class="stat red">
+    <small>AINDA FALTA PAGAR</small>
+    <strong id="pendingTotal">R$ 0,00</strong>
+    <small id="pendingCount">0 pendentes</small>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h3>Lista de contas</h3>
+    <div class="tools">
+      <input id="search" placeholder="Buscar conta...">
+      <select id="filter">
+        <option value="all">Todas</option>
+        <option value="pending">Pendentes</option>
+        <option value="paid">Pagas</option>
+      </select>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Conta</th>
+        <th>Valor</th>
+        <th>Vencimento</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="mobile-cards" id="mobileCards"></div>
+  <div id="empty" hidden>Nenhuma conta encontrada.</div>
+</section>
+
+</main>
+
+<dialog id="modal">
+  <form id="accountForm">
+    <h3 id="modalTitle">Adicionar conta</h3>
+    <input type="hidden" id="accountId">
+
+    <div class="field">
+      <label>Nome da conta</label>
+      <input id="name" required>
+    </div>
+
+    <div class="field">
+      <label>Valor (R$)</label>
+      <input id="amount" type="number" min="0" step="0.01">
+    </div>
+
+    <div class="field">
+      <label>Vencimento</label>
+      <input id="due" type="date">
+    </div>
+
+    <div class="field">
+      <label>Status</label>
+      <select id="status">
+        <option value="pending">Pendente</option>
+        <option value="paid">Pago</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Observações</label>
+      <textarea id="notes"></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="secondary"
+        onclick="modal.close()">Cancelar</button>
+      <button class="primary" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const INITIAL = [
+  "Moto",
+  "Sicredi",
+  "Inter",
+  "Lizete",
+  "Luz",
+  "Itaú",
+  "Eliane",
+  "Mercado Pago"
+];
+
+const KEY = "kw-controle-contas-v1";
+
+let accounts = JSON.parse(localStorage.getItem(KEY)) ||
+  INITIAL.map((name, i) => ({
+    id: String(i + 1),
+    name,
+    amount: "",
+    due: "",
+    status: "pending",
+    notes: ""
+  }));
+
+const $ = id => document.getElementById(id);
+
+const money = n => Number(n || 0).toLocaleString(
+  "pt-BR",
+  { style: "currency", currency: "BRL" }
+);
+
+const save = () =>
+  localStorage.setItem(KEY, JSON.stringify(accounts));
+
+const dateBR = date => date
+  ? new Date(date + "T12:00:00").toLocaleDateString("pt-BR")
+  : "Não informado";
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+function render() {
+  const paid = accounts.filter(a => a.status === "paid");
+  const pending = accounts.filter(a => a.status !== "paid");
+
+  const sum = arr =>
+    arr.reduce((total, a) => total + Number(a.amount || 0), 0);
+
+  $("total").textContent = money(sum(accounts));
+  $("paidTotal").textContent = money(sum(paid));
+  $("pendingTotal").textContent = money(sum(pending));
+
+  $("count").textContent = accounts.length + " contas";
+  $("paidCount").textContent = paid.length + " pagas";
+  $("pendingCount").textContent = pending.length + " pendentes";
+
+  const query = $("search").value.toLowerCase();
+  const filter = $("filter").value;
+
+  const rows = accounts.filter(a =>
+    a.name.toLowerCase().includes(query) &&
+    (filter === "all" || a.status === filter)
+  );
+
+  $("empty").hidden = rows.length > 0;
+
+  $("tbody").innerHTML = rows.map(a => `
+    <tr>
+      <td><strong>${esc(a.name)}</strong></td>
+      <td>${a.amount !== "" ? money(a.amount) : "—"}</td>
+      <td>${dateBR(a.due)}</td>
+      <td>
+        <span class="pill ${a.status}">
+          ${a.status === "paid" ? "Pago" : "Pendente"}
+        </span>
+      </td>
+      <td>
+        <div class="actions">
+          <button class="action-btn"
+            onclick="toggleStatus('${a.id}')">Pagar</button>
+          <button class="action-btn"
+            onclick="editAccount('${a.id}')">Editar</button>
+          <button class="action-btn"
+            onclick="deleteAccount('${a.id}')">Excluir</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+
+  $("mobileCards").innerHTML = rows.map(a => `
+    <div class="mobile-card">
+      <strong>${esc(a.name)}</strong>
+      <span class="pill ${a.status}">
+        ${a.status === "paid" ? "Pago" : "Pendente"}
+      </span>
+      <div class="amount">
+        ${a.amount !== "" ? money(a.amount) : "Valor não informado"}
+      </div>
+      <small>Vencimento: ${dateBR(a.due)}</small>
+      <div class="row-actions">
+        <button class="secondary"
+          onclick="toggleStatus('${a.id}')">
+          ${a.status === "paid" ? "Reabrir" : "Pagar"}
+        </button>
+        <button class="secondary"
+          onclick="editAccount('${a.id}')">Editar</button>
+        <button class="secondary"
+          onclick="deleteAccount('${a.id}')">Excluir</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openNew() {
+  $("accountForm").reset();
+  $("accountId").value = "";
+  $("modalTitle").textContent = "Adicionar conta";
+  $("modal").showModal();
+}
+
+function editAccount(id) {
+  const a = accounts.find(x => x.id === id);
+  if (!a) return;
+
+  $("accountId").value = a.id;
+  $("name").value = a.name;
+  $("amount").value = a.amount;
+  $("due").value = a.due;
+  $("status").value = a.status;
+  $("notes").value = a.notes || "";
+
+  $("modalTitle").textContent = "Editar conta";
+  $("modal").showModal();
+}
+
+function toggleStatus(id) {
+  const a = accounts.find(x => x.id === id);
+  if (!a) return;
+
+  a.status = a.status === "paid" ? "pending" : "paid";
+
+  save();
+  render();
+}
+
+function deleteAccount(id) {
+  const a = accounts.find(x => x.id === id);
+
+  if (a && confirm(`Excluir ${a.name}?`)) {
+    accounts = accounts.filter(x => x.id !== id);
+    save();
+    render();
+  }
+}
+
+$("accountForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const id = $("accountId").value;
+
+  const data = {
+    id: id || String(Date.now()),
+    name: $("name").value.trim(),
+    amount: $("amount").value,
+    due: $("due").value,
+    status: $("status").value,
+    notes: $("notes").value.trim()
+  };
+
+  if (!data.name) return;
+
+  if (id) {
+    accounts = accounts.map(a => a.id === id ? data : a);
+  } else {
+    accounts.push(data);
+  }
+
+  save();
+  render();
+  $("modal").close();
+});
+
+$("search").addEventListener("input", render);
+$("filter").addEventListener("change", render);
+
+render();
+</script>
+
+</body>
+</html>
